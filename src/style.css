@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f1821;
+  --color-navy-light: #1a2634;
+  --color-gold: #c9a146;
+  --color-gold-light: #dbb65d;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f1821 0%, #1a2634 50%, #0f1821 100%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(201, 161, 70, 0.02) 2px,
+      rgba(201, 161, 70, 0.02) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(201, 161, 70, 0.02) 2px,
+      rgba(201, 161, 70, 0.02) 4px
+    );
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(201, 161, 70, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(201, 161, 70, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.glass-button {
+  position: relative;
+  overflow: hidden;
+  background: rgba(201, 161, 70, 0.08);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(201, 161, 70, 0.3);
+  border-radius: 1rem;
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 1px 1px 0 rgba(201, 161, 70, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 161, 70, 0.15),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.glass-button:hover::before {
+  left: 100%;
+}
+
+.glass-button:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 161, 70, 0.6);
+  background: rgba(201, 161, 70, 0.12);
+  box-shadow:
+    0 12px 40px 0 rgba(201, 161, 70, 0.2),
+    0 8px 16px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px 0 rgba(201, 161, 70, 0.3);
+}
+
+.glass-button:active {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px 0 rgba(201, 161, 70, 0.15),
+    0 4px 8px 0 rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tailwindcss init -p)",
+      "Bash(pnpm exec tailwindcss:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
